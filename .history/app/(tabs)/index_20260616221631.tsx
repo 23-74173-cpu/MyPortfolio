@@ -1,0 +1,186 @@
+import { LinearGradient } from 'expo-linear-gradient';
+import { Briefcase, MapPin } from 'lucide-react-native';
+import React from 'react';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+const skills: string[] = [
+  'HTML', 'CSS', 'JavaScript', 'TypeScript', 'Java', 'C++', 'C#',
+  'React', 'React Native', 'Next.js', 'Tailwind CSS', 'Node.js',
+  'Supabase', 'PostgreSQL', 'MySQL',
+  'Docker', 'Git', 'Vercel', 'Railway', 'Hostinger', 'Linux', 'Arch Linux',
+  'Arduino', 'Raspberry Pi','Diwata Pares','Dubai Chewie Cookie'
+];
+
+export default function HomeScreen() {
+  return (
+    <View style={styles.root}>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+        {/* Gradient hero block */}
+        <LinearGradient
+          colors={['#6366f1', '#4f46e5']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.header}
+        >
+          {/* Profile image with fallback */}
+          <Image
+            source={require('../../assets/images/icon.png')}
+            style={styles.avatar}
+            onError={() => {}}
+          />
+
+          {/* Name */}
+          <Text style={styles.name}>Joed De Villa</Text>
+
+          {/* Tagline row */}
+          <View style={styles.taglineRow}>
+            <Briefcase size={13} color="rgba(255,255,255,0.8)" />
+            <Text style={styles.tagline}>Full Stack Web & Mobile Developer</Text>
+          </View>
+
+          {/* Motto */}
+          <Text style={styles.motto}>"Can we build it? Yes we can!"</Text>
+
+          {/* Location row */}
+          <View style={styles.locationRow}>
+            <MapPin size={12} color="rgba(255,255,255,0.65)" />
+            <Text style={styles.location}>Batangas, Philippines</Text>
+          </View>
+        </LinearGradient>
+
+        {/* Bio block below the header */}
+        <View style={styles.aboutSection}>
+          <View style={styles.sectionTitleContainer}>
+            <Text style={styles.sectionTitle}>About Me</Text>
+          </View>
+          <Text style={styles.bio}>
+            I'm a full-stack developer from Batangas, Philippines specializing in web
+            and mobile applications. I build client projects and SaaS products with a
+            focus on clean UI, practical features, and real-world usability.
+          </Text>
+        </View>
+
+        {/* Thin line between sections */}
+        <View style={styles.divider} />
+
+        {/* Skills section */}
+        <View style={styles.skillsSection}>
+          <View style={styles.sectionTitleContainer}>
+            <Text style={styles.sectionTitle}>Skills</Text>
+          </View>
+          <View style={styles.chipContainer}>
+            {skills.map((skill: string, index: number) => (
+              <View key={index.toString()} style={styles.chip}>
+                <Text style={styles.chipText}>{skill}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: '#f8fafc',
+  },
+  scroll: {
+    flex: 1,
+  },
+  scrollContent: {
+    paddingBottom: 40,
+  },
+  header: {
+    paddingTop: 60,
+    paddingBottom: 36,
+    alignItems: 'center',
+  },
+  avatar: {
+    width: 90,
+    height: 90,
+    borderRadius: 45,
+    borderWidth: 3,
+    borderColor: 'rgba(255,255,255,0.7)',
+  },
+  name: {
+    color: '#ffffff',
+    fontSize: 26,
+    fontWeight: '800',
+    marginTop: 14,
+  },
+  taglineRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 6,
+    marginLeft: 5,
+  },
+  tagline: {
+    color: 'rgba(255,255,255,0.85)',
+    fontSize: 14,
+    marginLeft: 5,
+  },
+  motto: {
+    color: 'rgba(255,255,255,0.7)',
+    fontSize: 12,
+    marginTop: 4,
+    fontStyle: 'italic',
+  },
+  locationRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 4,
+    marginLeft: 4,
+  },
+  location: {
+    color: 'rgba(255,255,255,0.65)',
+    fontSize: 12,
+    marginLeft: 4,
+  },
+  aboutSection: {
+    paddingHorizontal: 20,
+    paddingTop: 24,
+  },
+  sectionTitleContainer: {
+    borderLeftWidth: 3,
+    borderLeftColor: '#6366f1',
+    paddingLeft: 10,
+    marginBottom: 10,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#0f172a',
+  },
+  bio: {
+    fontSize: 14,
+    color: '#475569',
+    lineHeight: 22,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: '#e2e8f0',
+    marginHorizontal: 20,
+    marginVertical: 20,
+  },
+  skillsSection: {
+    paddingHorizontal: 20,
+  },
+  chipContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  chip: {
+    backgroundColor: '#eef2ff',
+    borderRadius: 20,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+  },
+  chipText: {
+    color: '#4338ca',
+    fontSize: 12,
+    fontWeight: '500',
+  },
+});
